@@ -146,8 +146,8 @@ $("copy").addEventListener("click", function(){
     clearTimeout(timer);
     db.collection("signups").onSnapshot(function(snap){
       var c = {android: 0, ios: 0}; mine = null;
-      snap.forEach(function(d){
-        var v = d.data ? d.data() : d;
+      snap.docs.forEach(function(d){
+        var v = d.data();
         if (v && c[v.platform] !== undefined) c[v.platform]++;
         if (d.id === myId) mine = v;
       });
