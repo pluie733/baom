@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>活动报名</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2129;--sub:#6b7280;--line:#e5e7eb;--accent:#3b6cf6;--ok:#16a34a;--and:#22a55a;--ios:#3b6cf6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--card:#1b1e26;--text:#eef0f4;--sub:#9aa3b2;--line:#2a2f3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111318;--card:#1b1e26;--text:#eef0f4;--sub:#9aa3b2;--line:#2a2f3a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:8px 0 4px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;width:0;transition:width .4s}
+.row{display:flex;justify-content:space-between;font-size:14px}
+label{display:block;font-size:14px;margin:10px 0 6px;color:var(--sub)}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:var(--bg);color:var(--text);font-size:15px}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.opt.full{opacity:.45;cursor:not-allowed}
+.opt small{display:block;color:var(--sub)}
+button.go{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:17px;font-weight:600}
+button.go:disabled{opacity:.5}
+.msg{color:#dc2626;font-size:14px;margin-top:10px;min-height:20px}
+.qq{font-size:32px;font-weight:700;letter-spacing:1px;margin:8px 0;color:var(--ok)}
+.ghost{padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:14px}
+.hide{display:none}
+.tag{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>活动报名</h1>
+  <p class="sub">共 50 个名额：安卓 25 · 苹果 25。报名成功后即可获得 QQ 号。</p>
+
+  <div class="card">
+    <div class="row"><b>安卓</b><span id="aTxt">-- / 25</span></div>
+    <div class="bar"><i id="aBar" style="background:var(--and)"></i></div>
+    <div class="row"><b>苹果</b><span id="iTxt">-- / 25</span></div>
+    <div class="bar" style="margin-bottom:0"><i id="iBar" style="background:var(--ios)"></i></div>
+  </div>
+
+  <div class="card" id="formCard">
+    <label>昵称 / 称呼</label>
+    <input type="text" id="nick" maxlength="20" placeholder="请输入昵称">
+    <label>你的设备</label>
+    <div class="opts">
+      <div class="opt" id="optA" data-p="android">安卓<small id="aLeft">剩余 --</small></div>
+      <div class="opt" id="optI" data-p="ios">苹果<small id="iLeft">剩余 --</small></div>
+    </div>
+    <button class="go" id="submit" disabled>立即报名</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card hide" id="doneCard">
+    <div class="tag">✅ 报名成功！你的名额：<span id="myPlat"></span></div>
+    <div class="qq" id="qq"></div>
+    <button class="ghost" id="copy">复制 QQ 号</button>
+    <p class="tag" id="note"></p>
+  </div>
+</div>
+
+<script>
+// ====== 请修改这里 ======
+var QQ_NUMBER = "1135613423";
+var LIMIT = {android: 25, ios: 25};
+// ========================
+var NAME = {android: "安卓", ios: "苹果"};
+var db = null, myId = null, sel = null, counts = {android: 0, ios: 0}, mine = null;
+function $(id){return document.getElementById(id);}
+
+function render(){
+  ["android","ios"].forEach(function(p){
+    var k = p === "android" ? "a" : "i";
+    var n = counts[p];
+    $(k+"Txt").textContent = n + " / " + LIMIT[p];
+    $(k+"Bar").style.width = Math.min(100, n / LIMIT[p] * 100) + "%";
+    $(k+"Left").textContent = n >= LIMIT[p] ? "已满" : "剩余 " + (LIMIT[p] - n);
+    $(p === "android" ? "optA" : "optI").classList.toggle("full", n >= LIMIT[p]);
+  });
+  if (sel && counts[sel] >= LIMIT[sel]) sel = null;
+  $("optA").classList.toggle("sel", sel === "android");
+  $("optI").classList.toggle("sel", sel === "ios");
+  $("submit").disabled = !db || !sel || !$("nick").value.trim();
+  if (mine){
+    $("formCard").classList.add("hide");
+    $("doneCard").classList.remove("hide");
+    $("myPlat").textContent = NAME[mine.platform];
+    $("qq").textContent = QQ_NUMBER;
+    $("note").textContent = "昵称：" + mine.nick + "　请添加 / 加入后备注昵称。";
+  }
+}
+
+document.querySelectorAll(".opt").forEach(function(el){
+  el.addEventListener("click", function(){
+    var p = el.getAttribute("data-p");
+    if (counts[p] >= LIMIT[p]) return;
+    sel = p; render();
+  });
+});
+$("nick").addEventListener("input", render);
+
+$("submit").addEventListener("click", async function(){
+  $("msg").textContent = "";
+  var nick = $("nick").value.trim();
+  if (!db || !sel || !nick) return;
+  if (counts[sel] >= LIMIT[sel]){ $("msg").textContent = NAME[sel] + "名额已满，请选择另一个。"; return; }
+  $("submit").disabled = true;
+  var p = sel;
+  mine = {nick: nick, platform: p}; counts[p]++; render();
+  try {
+    await db.collection("signups").doc(myId).set({nick: nick, platform: p, ts: Date.now()});
+  } catch (e) {
+    mine = null; counts[p] = Math.max(0, counts[p] - 1);
+    $("doneCard").classList.add("hide"); $("formCard").classList.remove("hide");
+    render();
+    $("msg").textContent = "提交失败，请稍后重试。";
+  }
+});
+
+$("copy").addEventListener("click", function(){
+  try { navigator.clipboard.writeText(QQ_NUMBER); $("copy").textContent = "已复制 ✓"; }
+  catch (e) { $("copy").textContent = "请长按号码手动复制"; }
+});
+
+(async function init(){
+  render();
+  var timer = setTimeout(function(){
+    if (!db) $("msg").textContent = "加载较慢，请确认已登录 Claude 账号后刷新页面。";
+  }, 10000);
+  try {
+    var user = await claude.use("user");
+    db = await claude.use("db");
+    if (!user || !db){
+      $("msg").textContent = "请先登录 Claude 账号后再报名。";
+      return;
+    }
+    myId = await user.id();
+    clearTimeout(timer);
+    db.collection("signups").onSnapshot(function(snap){
+      var c = {android: 0, ios: 0}; mine = null;
+      snap.forEach(function(d){
+        var v = d.data ? d.data() : d;
+        if (v && c[v.platform] !== undefined) c[v.platform]++;
+        if (d.id === myId) mine = v;
+      });
+      counts = c; render();
+    }, function(){ $("msg").textContent = "数据加载失败，请刷新重试。"; });
+  } catch (e) {
+    $("msg").textContent = "加载失败，请刷新重试。";
+  }
+})();
+</script>
+</body>
+</html>
