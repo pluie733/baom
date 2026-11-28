@@ -1,59 +1,132 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6f7">
-<title>AURE · 内测报名</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f7"><title>AURE · 报名与审核</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f7;color:#202326;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:520px;margin:auto;padding:28px 18px 44px}.brand{font-size:12px;font-weight:750;letter-spacing:.34em;color:#777;margin:8px 0 40px}h1{font-size:32px;margin:0 0 8px}.lead{font-size:14px;color:#8b9199;line-height:1.7;margin:0 0 24px}.panel{background:white;border:1px solid #e9ebee;border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 8px 28px #1c273008}h2{font-size:15px;margin:0 0 15px}.platform{border:1px solid #e9ebee;border-radius:16px;padding:15px;margin:11px 0}.top{display:flex;justify-content:space-between;align-items:center}.name{font-weight:650;font-size:14px}.remain{color:#8b9199;font-size:12px}.remain b{font-size:23px;color:#202326}.track{height:6px;background:#eff0f2;border-radius:9px;overflow:hidden;margin:12px 0 7px}.track i{display:block;height:100%;background:#34383d;width:0}.small,.note{font-size:11px;color:#92979e;line-height:1.8}label{display:block;font-size:13px;font-weight:600;margin:17px 0 8px}input{width:100%;height:49px;border:1px solid #e5e7ea;border-radius:12px;padding:0 13px;font-size:15px;background:white;outline:none}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid #e9ebee;border-radius:13px;padding:13px;text-align:center;font-size:14px;cursor:pointer}.choice input{display:none}.choice:has(input:checked){border-color:#303438;background:#f5f6f7;font-weight:700}.choice.disabled{opacity:.35;pointer-events:none}button{width:100%;height:51px;border:0;border-radius:14px;background:#202326;color:white;font-size:15px;font-weight:650;margin-top:21px;cursor:pointer}button:disabled{opacity:.4}.result{display:none;background:#f4f5f6;border-radius:14px;padding:15px;margin-top:14px;font-size:13px;line-height:1.8}.qq{font-size:25px;font-weight:750}.note{margin:13px 2px 0}.status{text-align:center;color:#999;font-size:11px;margin-top:17px}.footer{text-align:center;color:#a1a5aa;font-size:11px;letter-spacing:.18em;margin-top:28px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#f5f6f7;color:#202326;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.app{height:100dvh;max-width:600px;margin:auto;display:flex;flex-direction:column}.head{flex:none;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 12px;border-bottom:1px solid #e8eaed}.brand{font-size:11px;letter-spacing:.34em;color:#777;font-weight:750;margin-bottom:10px}.headrow{display:flex;justify-content:space-between;align-items:center}h1{font-size:23px;margin:0}.nav{display:flex;gap:7px;margin-top:13px}.nav a{font-size:12px;text-decoration:none;color:#666;background:white;border:1px solid #e8eaed;padding:8px 13px;border-radius:30px}.nav a.active{background:#22262a;color:white;border-color:#22262a}
+main{flex:1;min-height:0;overflow:auto;padding:14px 14px 25px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}main::-webkit-scrollbar{display:none}.card{background:#fff;border:1px solid #e8eaed;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 22px #20283006}h2{font-size:14px;margin:0 0 12px}.muted,.hint{font-size:11px;color:#8b9199;line-height:1.7}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f4f5f6;border-radius:12px;padding:12px;font-size:12px;color:#777}.stat b{font-size:21px;color:#222}
+label.field{display:block;font-size:12px;font-weight:650;margin:14px 0 7px}input[type=text],input[type=password],textarea{width:100%;border:1px solid #e7e9ec;border-radius:11px;padding:12px;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:white;color:#222}input[type=text],input[type=password]{height:44px}textarea{min-height:70px;resize:vertical}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{border:1px solid #e8eaed;border-radius:11px;padding:11px;text-align:center;font-size:12px}.choice input{margin-right:5px}button{border:0;border-radius:11px;padding:12px 15px;background:#22262a;color:white;font-size:13px;font-weight:650;cursor:pointer}button.secondary{background:#eff0f2;color:#333}button:disabled{opacity:.4}.wide{width:100%;margin-top:14px}.upload{border:1px dashed #cfd3d8;border-radius:12px;padding:12px;margin-top:10px}.upload b{font-size:12px}.upload input{width:100%;margin-top:8px;font-size:12px}.fileinfo{font-size:11px;color:#777;margin-top:7px;overflow-wrap:anywhere}.recordrow{display:flex;gap:8px;margin-top:9px}.recordrow button{flex:1}.boxmsg{padding:11px;border-radius:11px;background:#f3f4f5;font-size:12px;line-height:1.7;margin-top:10px}.entry{border:1px solid #e8eaed;border-radius:13px;padding:13px;margin:10px 0}.entry h3{font-size:13px;margin:0 0 7px}.entry a{display:inline-block;margin:7px 9px 0 0;font-size:12px;color:#303840}.entry audio,.entry video,.entry img{display:block;max-width:100%;max-height:240px;margin-top:9px;border-radius:9px}.entry textarea{margin-top:9px}.row{display:flex;gap:8px;margin-top:9px}.row button{flex:1}.pill{display:inline-block;border-radius:20px;padding:4px 8px;background:#f0f1f2;font-size:10px;color:#666}.pill.ok{background:#e9f4ec;color:#327044}.footer{flex:none;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e8eaed;text-align:center;font-size:10px;color:#999}
+.hide{display:none!important}
 </style></head>
-<body><main class="wrap">
-<div class="brand">A U R E</div><h1>首批内测报名</h1>
-<p class="lead">限量 50 个体验名额。Android 与 iOS 各 25 个，名额按平台独立计算。</p>
-<section class="panel"><h2>剩余名额</h2>
-<div class="platform"><div class="top"><span class="name">Android</span><span class="remain"><b id="aLeft">25</b> / 25 人剩余</span></div><div class="track"><i id="aBar"></i></div><div class="small" id="aUsed">已报名 0 人</div></div>
-<div class="platform"><div class="top"><span class="name">iOS</span><span class="remain"><b id="iLeft">25</b> / 25 人剩余</span></div><div class="track"><i id="iBar"></i></div><div class="small" id="iUsed">已报名 0 人</div></div>
-<p class="note">提交成功后，对应系统名额减 1；某个平台满额后自动关闭该选项。</p></section>
-<form class="panel" id="form"><h2>填写报名信息</h2>
-<label>称呼</label><input name="nickname" maxlength="30" placeholder="请输入称呼" required>
-<label>设备系统</label><div class="choices"><label class="choice" id="aChoice"><input type="radio" name="platform" value="Android" required>Android</label><label class="choice" id="iChoice"><input type="radio" name="platform" value="iOS" required>iOS</label></div>
-<label>联系方式</label><input name="contact" maxlength="100" placeholder="QQ / 邮箱 / 其他联系方式" required>
-<label>设备型号（选填）</label><input name="device" maxlength="80" placeholder="例如：iPhone 15">
-<button type="submit" id="submit">提交报名</button>
-<p class="note">当前版本使用本机浏览器保存报名记录，仅用于测试页面流程。正式公开报名必须接入共享服务器。</p><div class="result" id="result"></div>
-</form><div class="status" id="status">测试模式 · 报名数据仅保存在当前设备</div><div class="footer">AURE · PRIVATE BETA</div></main>
+<body><div class="app">
+<header class="head"><div class="brand">A U R E</div><div class="headrow"><h1>AURE 内测报名</h1><span class="muted">PRIVATE BETA</span></div>
+<nav class="nav"><a href="#apply" id="applyNav">报名者入口</a><a href="#admin" id="adminNav">管理员批改</a></nav></header>
+<main id="main">
+<section id="applyView">
+ <div class="card"><h2>剩余名额</h2><div class="stats"><div class="stat"><b id="aLeft">25</b> / 25<br>Android</div><div class="stat"><b id="iLeft">25</b> / 25<br>iOS</div></div><p class="hint">报名提交后占用对应平台一个名额。当前为本机浏览器演示数据。</p></div>
+ <form class="card" id="signup"><h2>填写报名资料</h2>
+  <label class="field">称呼</label><input type="text" name="nickname" maxlength="30" required placeholder="请输入称呼">
+  <label class="field">设备系统</label><div class="choices"><label class="choice"><input type="radio" name="platform" value="Android" required>Android</label><label class="choice"><input type="radio" name="platform" value="iOS" required>iOS</label></div>
+  <label class="field">联系方式</label><input type="text" name="contact" maxlength="100" required placeholder="QQ / 邮箱 / 其他联系方式">
+  <label class="field">设备型号（选填）</label><input type="text" name="device" maxlength="80" placeholder="例如：iPhone 15">
+  <button class="wide" type="submit">提交报名并继续上传材料</button><div class="boxmsg hide" id="signupMsg"></div>
+ </form>
+ <section class="card hide" id="materialCard"><h2>提交审核材料</h2><div class="muted" id="appInfo"></div>
+  <label class="field">补充说明（选填）</label><textarea id="statement" maxlength="1000" placeholder="写下想向管理员说明的内容"></textarea>
+  <div class="upload"><b>照片 / 视频（合计最多 5 个）</b><div class="hint">选择图片和视频，可多选；总数最多 5 个</div><input type="file" id="media" accept="image/*,video/*" multiple><div class="fileinfo" id="mediaInfo">尚未选择</div></div>
+  <div class="upload"><b>语音内容（直接录音，不用上传音频文件）</b><div class="hint">点击开始录音，说完后停止，可试听</div><div class="recordrow"><button type="button" id="record">开始录音</button><button type="button" class="secondary" id="stop" disabled>停止录音</button></div><div class="fileinfo" id="voiceInfo">尚未录制</div><audio id="preview" class="hide" controls style="width:100%;margin-top:8px"></audio></div>
+  <button class="wide" type="button" id="sendMaterials">提交审核材料</button><div class="boxmsg hide" id="materialMsg"></div>
+ </section>
+ <section class="card hide" id="myStatus"><h2>我的审核进度</h2><div id="myStatusText" class="boxmsg"></div><div id="group" class="hide"></div></section>
+</section>
+<section id="adminView" class="hide">
+ <div class="card"><h2>管理员批改</h2><p class="muted">此入口与报名者入口分开。管理员可查看本浏览器中保存的报名内容和材料，填写意见并通过或驳回。</p><label class="field">管理员密码（本机演示锁）</label><input type="password" id="adminPassword" placeholder="输入管理员密码"><button class="wide" id="adminLogin">进入审核列表</button><div class="boxmsg hide" id="adminMsg"></div></div>
+ <div class="card hide" id="reviewCard"><h2>报名提交列表</h2><div id="entries"></div></div>
+</section>
+</main><footer class="footer">AURE · APPLICATION & REVIEW</footer></div>
 <script>
-const KEY='aure_beta_signups_v1';
+/*
+  纯 HTML 本机版：不连接后端。所有报名和审核数据保存在当前浏览器 localStorage。
+  这意味着管理员必须在同一台设备、同一个浏览器、同一个页面来源中打开 #admin。
+  若要让不同手机/电脑之间共享提交内容，技术上必须使用服务器或第三方共享存储。
+  请部署后自行修改下方管理员密码。材料会转为浏览器本地数据，建议图片/视频文件尽量小。
+*/
+const ADMIN_PASSWORD='AURE-ADMIN-2026'; // 请自行修改
+const KEY='aure_local_review_v1';
 const $=id=>document.getElementById(id);
-function read(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return []}}
-function remaining(p,rows){return Math.max(0,25-rows.filter(x=>x.platform===p).length)}
-function render(){
- const rows=read();
- [['Android','a'],['iOS','i']].forEach(([p,k])=>{
-  const left=remaining(p,rows),used=25-left;
-  $(k+'Left').textContent=left;$(k+'Used').textContent='已报名 '+used+' 人';
-  $(k+'Bar').style.width=(used/25*100)+'%';
-  const choice=$(k+'Choice'),radio=choice.querySelector('input');
-  radio.disabled=left===0;choice.classList.toggle('disabled',left===0);
- });
-}
-$('form').addEventListener('submit',e=>{
- e.preventDefault();
- const form=e.currentTarget;
- if(!form.reportValidity())return;
- const data=Object.fromEntries(new FormData(form).entries());
- const rows=read();
- if(rows.some(x=>x.contact.trim().toLowerCase()===data.contact.trim().toLowerCase())){
-  $('result').style.display='block';$('result').textContent='这个联系方式已经报名，请勿重复提交。';return;
- }
- if(remaining(data.platform,rows)<=0){
-  $('result').style.display='block';$('result').textContent='该平台名额已满，请选择另一个平台。';render();return;
- }
- rows.push({...data,createdAt:new Date().toISOString()});
- try{localStorage.setItem(KEY,JSON.stringify(rows));}
- catch(err){$('result').style.display='block';$('result').textContent='保存失败，请检查浏览器存储权限。';return;}
- $('result').style.display='block';
- $('result').innerHTML='报名提交成功！<br>请添加官方联系 QQ：<div class="qq">1135613423</div><span class="small">请备注：AURE 内测 + 你的称呼</span>';
- form.reset();render();
+let activeId=null,mediaFiles=[],voiceBlob=null,recorder=null,chunks=[];
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(rows){localStorage.setItem(KEY,JSON.stringify(rows))}
+function id(){return 'AURE-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function counts(){const rows=load();$('aLeft').textContent=Math.max(0,25-rows.filter(x=>x.platform==='Android').length);$('iLeft').textContent=Math.max(0,25-rows.filter(x=>x.platform==='iOS').length)}
+function route(){const admin=location.hash==='#admin';$('applyView').classList.toggle('hide',admin);$('adminView').classList.toggle('hide',!admin);$('applyNav').classList.toggle('active',!admin);$('adminNav').classList.toggle('active',admin);$('main').scrollTop=0;if(admin)renderEntries();counts()}
+window.addEventListener('hashchange',route);route();
+$('signup').addEventListener('submit',e=>{
+ e.preventDefault();if(!e.currentTarget.reportValidity())return;
+ const d=Object.fromEntries(new FormData(e.currentTarget).entries()),rows=load();
+ if(rows.some(x=>x.contact.trim().toLowerCase()===d.contact.trim().toLowerCase()))return show($('signupMsg'),'这个联系方式已经报名，不能重复提交。');
+ if(rows.filter(x=>x.platform===d.platform).length>=25)return show($('signupMsg'),'该平台 25 个名额已满。');
+ const item={id:id(),...d,createdAt:new Date().toISOString(),status:'待提交材料',statement:'',materials:[],reviewNote:'',groupNumber:''};
+ rows.push(item);try{save(rows)}catch{return show($('signupMsg'),'浏览器存储空间不足，无法保存报名。')}
+ activeId=item.id;$('appInfo').textContent='报名编号：'+item.id+' · '+item.nickname+' · '+item.platform;
+ $('materialCard').classList.remove('hide');$('myStatus').classList.remove('hide');$('myStatusText').textContent='报名已保存，请继续提交审核材料。';
+ $('signupMsg').classList.remove('hide');$('signupMsg').textContent='报名成功，请完成下方材料提交。';e.currentTarget.reset();counts();$('materialCard').scrollIntoView({behavior:'smooth'});
 });
-render();
+$('media').addEventListener('change',e=>{
+ const files=[...e.target.files];if(files.length>5){alert('照片与视频合计最多 5 个。');e.target.value='';return;}
+ if(files.some(f=>f.size>12*1024*1024)){alert('本机演示版单个照片或视频请控制在 12MB 以内，避免浏览器存储空间不足。');e.target.value='';return;}
+ mediaFiles=files;$('mediaInfo').textContent=files.length?files.map(f=>f.name).join('、'):'尚未选择';
+});
+$('record').onclick=async()=>{
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('浏览器不支持录音，请使用较新版本 Safari 或 Chrome。');
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{voiceBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});stream.getTracks().forEach(t=>t.stop());$('voiceInfo').textContent='录音完成 · '+(voiceBlob.size/1024).toFixed(0)+' KB';$('preview').src=URL.createObjectURL(voiceBlob);$('preview').classList.remove('hide');$('record').disabled=false;$('stop').disabled=true};
+  recorder.start();$('record').disabled=true;$('stop').disabled=false;$('voiceInfo').textContent='正在录音…';
+ }catch(err){alert(err.message||'无法启动录音，请检查麦克风权限。')}
+};
+$('stop').onclick=()=>{if(recorder?.state==='recording')recorder.stop()};
+function fileToData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,data:r.result});r.onerror=reject;r.readAsDataURL(file)})}
+$('sendMaterials').onclick=async()=>{
+ if(!activeId)return show($('materialMsg'),'请先报名。');
+ if(mediaFiles.length===0&&!voiceBlob)return show($('materialMsg'),'请至少提交一张照片、一个视频或一段语音。');
+ const btn=$('sendMaterials');btn.disabled=true;btn.textContent='正在保存…';
+ try{
+  const media=[];for(const f of mediaFiles)media.push(await fileToData(f));
+  let voice=null;if(voiceBlob)voice=await fileToData(new File([voiceBlob],'语音录音.webm',{type:voiceBlob.type}));
+  const rows=load(),item=rows.find(x=>x.id===activeId);if(!item)throw Error('找不到报名记录');
+  item.statement=$('statement').value;item.materials=media;item.voice=voice;item.status='待审核';save(rows);
+  show($('materialMsg'),'材料提交成功！管理员可在独立审核入口查看你的文字说明、照片、视频和语音。');
+  $('myStatusText').textContent='材料已提交，等待管理员审核。';$('myStatus').classList.remove('hide');
+ }catch(err){show($('materialMsg'),'保存失败：'+(err.message||'浏览器空间可能不足，请减少视频大小。'))}
+ finally{btn.disabled=false;btn.textContent='提交审核材料'}
+};
+function show(el,msg){el.textContent=msg;el.classList.remove('hide')}
+function renderEntries(){
+ const list=$('entries');list.replaceChildren();const rows=load().slice().reverse();
+ if(!rows.length){list.textContent='目前没有报名记录。';return}
+ for(const item of rows){
+  const box=document.createElement('article');box.className='entry';
+  const h=document.createElement('h3');h.textContent=item.nickname+' · '+item.platform;box.append(h);
+  const meta=document.createElement('div');meta.className='muted';meta.textContent='编号：'+item.id+' | 联系方式：'+item.contact+' | 设备：'+(item.device||'未填写');box.append(meta);
+  const badge=document.createElement('span');badge.className='pill'+(item.status==='审核通过'?' ok':'');badge.textContent=item.status;box.append(badge);
+  const desc=document.createElement('div');desc.className='boxmsg';desc.textContent='提交说明：'+(item.statement||'未填写');box.append(desc);
+  (item.materials||[]).forEach((m,i)=>{
+   const link=document.createElement('a');link.href=m.data;link.target='_blank';link.textContent=(m.type.startsWith('video')?'打开视频 ': '打开照片 ')+(i+1);box.append(link);
+   if(m.type.startsWith('image')){const img=document.createElement('img');img.src=m.data;img.alt=m.name;box.append(img)}
+   if(m.type.startsWith('video')){const v=document.createElement('video');v.src=m.data;v.controls=true;box.append(v)}
+  });
+  if(item.voice){const v=document.createElement('audio');v.controls=true;v.src=item.voice.data;v.style.width='100%';v.style.marginTop='9px';box.append(v);const a=document.createElement('a');a.href=item.voice.data;a.download=item.voice.name;a.textContent='下载语音内容';box.append(a)}
+  const note=document.createElement('textarea');note.placeholder='填写审核意见';note.value=item.reviewNote||'';box.append(note);
+  const group=document.createElement('input');group.type='text';group.placeholder='审核通过后填写群号';group.value=item.groupNumber||'';group.style.marginTop='8px';box.append(group);
+  const actions=document.createElement('div');actions.className='row';
+  const approve=document.createElement('button');approve.textContent='审核通过';const reject=document.createElement('button');reject.textContent='驳回';reject.className='secondary';
+  approve.onclick=()=>review(item.id,'审核通过',note.value,group.value);
+  reject.onclick=()=>review(item.id,'审核未通过',note.value,'');
+  actions.append(approve,reject);box.append(actions);list.append(box);
+ }
+}
+function review(itemId,status,note,group){
+ const rows=load(),item=rows.find(x=>x.id===itemId);if(!item)return;
+ item.status=status;item.reviewNote=note;item.groupNumber=status==='审核通过'?group:'';save(rows);renderEntries();
+}
+$('adminLogin').onclick=()=>{
+ if($('adminPassword').value!==ADMIN_PASSWORD){show($('adminMsg'),'密码不正确。');return}
+ $('reviewCard').classList.remove('hide');show($('adminMsg'),'已进入本机审核列表。');renderEntries();
+};
+function checkMyStatus(){if(!activeId)return;const item=load().find(x=>x.id===activeId);if(!item)return;$('myStatusText').textContent=item.status+(item.reviewNote?'：'+item.reviewNote:'');if(item.status==='审核通过'){$('group').classList.remove('hide');$('group').textContent='审核通过！内测群号：'+(item.groupNumber||'管理员尚未填写群号')}else $('group').classList.add('hide')}
+setInterval(()=>{counts();checkMyStatus()},2500);
 </script></body></html>
